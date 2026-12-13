@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e5a3f">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Impamo">
+<meta name="description" content="Impamo is a digital marketplace connecting buyers and sellers, helping businesses grow and creating opportunities through digital commerce.">
+<title>Impamo | Connecting Buyers, Empowering Sellers</title>
+<style>
+:root{
+  --green:#0e5a3f; --green-d:#0a4430; --sun:#f4b400; --ink:#14201b; --muted:#5d6b64;
+  --paper:#f8f9f6; --card:#ffffff; --line:#e1e5de; --red:#b83a26; --blue:#1b6ca8;
+  --r:16px;
+  --shadow:0 10px 30px rgba(20,32,27,.08);
+  --surface-soft:#f0f5f0;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --green:#173f35; --green-d:#102f29; --sun:#f2c45b; --ink:#edf4ef; --muted:#aabbb1;
+  --paper:#101a17; --card:#192722; --line:#304239; --red:#e17a68; --blue:#72b9e8;
+  --shadow:0 12px 32px rgba(0,0,0,.28); --surface-soft:#22332b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;padding-bottom:76px;transition:background .25s,color .25s}
+::selection{background:var(--sun);color:#17231d}
+button{transition:transform .18s,background .18s,border-color .18s,box-shadow .18s}
+button:active{transform:translateY(1px)}
+a{color:var(--green)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.band{height:14px;background-color:var(--red);
+  background-image:linear-gradient(135deg,var(--ink) 25%,transparent 25%),linear-gradient(225deg,var(--ink) 25%,transparent 25%);
+  background-size:28px 28px;background-position:0 0,0 0}
+header{background:var(--green);color:#fff;position:sticky;top:0;z-index:30;box-shadow:0 5px 20px rgba(0,0,0,.12);backdrop-filter:blur(12px)}
+.hwrap{max-width:1100px;margin:auto;display:flex;align-items:center;gap:10px;padding:10px 14px}
+.brand{font-weight:800;font-size:1.25rem;letter-spacing:.3px;cursor:pointer;flex:1}
+.brand span{color:var(--sun)}
+.hbtn{background:transparent;border:1.5px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;font-size:.88rem;font-weight:650}
+.hbtn:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.theme-toggle{width:39px;height:39px;display:inline-grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1);color:#fff;cursor:pointer;font-size:1.12rem}
+.theme-toggle:hover{background:rgba(255,255,255,.22)}
+.hbtn.solid{background:var(--sun);border-color:var(--sun);color:var(--ink);font-weight:700}
+.lang{background:var(--green-d);color:#fff;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 8px;font-size:.85rem}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;z-index:40;padding:5px 0;box-shadow:0 -5px 20px rgba(0,0,0,.06)}
+nav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;font-size:.68rem;color:var(--muted);padding:6px 4px;cursor:pointer;flex:1;position:relative;gap:2px}
+nav button i{font-style:normal;font-size:1.25rem;line-height:1.2;filter:saturate(.8)}
+nav button.on{color:var(--green);font-weight:700}
+nav button.on::after{content:"";position:absolute;top:-5px;width:26px;height:3px;background:var(--sun);border-radius:2px}
+main{max-width:1160px;margin:auto;padding:22px 16px 30px}
+h1{font-size:clamp(1.9rem,5vw,3.1rem);line-height:1.12;font-weight:850;letter-spacing:-.035em}
+h2{font-size:1.3rem;letter-spacing:-.02em}
+h2{font-size:1.25rem;margin-bottom:10px}
+.hero{background:linear-gradient(120deg,var(--green),var(--green-d));color:#fff;border-radius:22px;overflow:hidden;margin-bottom:22px;box-shadow:var(--shadow);position:relative}
+.hero .in{padding:clamp(28px,5vw,54px) clamp(20px,5vw,48px)}
+.hero p{font-size:1.02rem;line-height:1.75;max-width:66ch}
+.hero .in{padding:26px 20px 24px}
+.hero p{max-width:60ch;opacity:.92;margin:12px 0 18px}
+.btn{background:var(--green);color:#fff;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;font-weight:700}
+.btn:hover{background:var(--green-d)}
+.btn.sun{background:var(--sun);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--green);border:1.5px solid var(--green)}
+.btn.danger{background:var(--red)}
+.btn.sm{padding:6px 12px;font-size:.85rem;border-radius:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:17px;margin-bottom:18px;box-shadow:var(--shadow)}
+.seller{padding:0;overflow:hidden}
+.shead{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-items:center;font-weight:800;flex:none}
+.avatar.lg{width:72px;height:72px;font-size:1.6rem}
+.sname{font-weight:700;cursor:pointer}
+.sub{color:var(--muted);font-size:.85rem}
+.strip-wrap{position:relative}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 14px 16px;scrollbar-width:thin}
+.arrow{position:absolute;top:38%;width:36px;height:36px;border-radius:50%;border:0;background:rgba(20,32,27,.75);color:#fff;cursor:pointer;z-index:2;font-size:1rem}
+.arrow.l{left:6px}.arrow.r{right:6px}
+.pc{flex:none;width:210px;scroll-snap-align:start;border:1px solid var(--line);border-radius:15px;overflow:hidden;background:var(--card);cursor:pointer;box-shadow:0 4px 14px rgba(20,32,27,.05);transition:transform .2s,box-shadow .2s}
+.pc:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.grid .pc{width:auto}
+.pc img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:var(--surface-soft)}
+.pc .b{padding:9px 10px}
+.pc .n{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.price{color:var(--green);font-weight:800}
+.tag{display:inline-block;background:#eef3ee;color:var(--green);border-radius:6px;padding:1px 8px;font-size:.75rem;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 15px;cursor:pointer;white-space:nowrap;font-weight:600}
+.chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+input,select,textarea{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);margin-top:4px}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+textarea{min-height:80px;resize:vertical}
+label{display:block;font-size:.88rem;font-weight:600;margin-top:10px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.hint{font-size:.78rem;color:var(--muted);font-weight:400}
+.err{color:var(--red);font-size:.85rem;margin-top:8px;min-height:1em}
+.modal-bg{position:fixed;inset:0;background:rgba(20,32,27,.6);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.modal{background:var(--card);color:var(--ink);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:20px;position:relative;box-shadow:var(--shadow)}
+.x{position:absolute;right:12px;top:10px;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--muted)}
+.modal img.big{width:100%;border-radius:12px;max-height:320px;object-fit:cover;margin-bottom:10px}
+.tabs{display:flex;gap:6px;margin-bottom:6px}
+.tabs button{flex:1;padding:9px;border:0;border-bottom:3px solid var(--line);background:none;cursor:pointer;font-weight:700;color:var(--muted)}
+.tabs button.on{border-color:var(--sun);color:var(--green)}
+.person{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.person:last-child{border:0}
+.person .grow{flex:1;min-width:0}
+.chat{display:flex;flex-direction:column;height:62vh}
+.msgs{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:8px 2px}
+.bub{max-width:78%;padding:9px 13px;border-radius:14px;background:var(--surface-soft);align-self:flex-start;word-wrap:break-word;color:var(--ink)}
+.bub.me{background:var(--green);color:#fff;align-self:flex-end}
+.chat form{display:flex;gap:8px}.chat form input{margin:0}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;z-index:90;opacity:0;pointer-events:none;transition:.25s;max-width:90%;text-align:center}
+#toast.show{opacity:1}
+.empty{text-align:center;color:var(--muted);padding:28px 10px}
+.soc a{margin-right:10px;font-size:.9rem}
+.pill{background:var(--sun);color:var(--ink);border-radius:999px;font-size:.7rem;padding:1px 7px;font-weight:800;margin-left:3px}
+@media(min-width:760px){
+  body{padding-bottom:0}
+  nav{position:static;border:0;background:var(--green-d);padding:0;box-shadow:none}
+  nav button{flex:none;flex-direction:row;gap:6px;color:#d6e6dd;font-size:.9rem;padding:10px 16px}
+  nav button.on{color:#fff}
+  nav button.on::after{top:auto;bottom:0;width:70%}
+  nav button i{font-size:1rem}
+  .navwrap{background:var(--green-d);box-shadow:0 5px 16px rgba(0,0,0,.08)}
+  .navin{max-width:1100px;margin:auto;display:flex}
+  .modal-bg{align-items:center}.modal{border-radius:18px}
+  #toast{bottom:30px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+.password-wrap{position:relative;display:flex;align-items:center;width:100%}
+.password-wrap input{width:100%;padding-right:3.1rem!important}
+.password-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--muted);cursor:pointer;padding:7px 9px;border-radius:8px;font-size:1.05rem;line-height:1}
+.password-toggle:hover{background:var(--surface-2,rgba(127,127,127,.12))}
+.password-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.about-hero{background:linear-gradient(135deg,var(--green),var(--green-d));color:#fff}
+.about-hero p{color:rgba(255,255,255,.92);max-width:850px;font-size:1.04rem;line-height:1.8}
+.eyebrow{display:inline-block;font-size:.75rem;letter-spacing:.16em;font-weight:800;margin-bottom:12px;opacity:.85}
+.card h3{margin-bottom:9px;color:var(--green)}
+.about-list{padding-left:22px;margin-top:12px;display:grid;gap:9px;line-height:1.6}
+.contact-details{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:18px 0}
+.contact-link{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--surface-soft);min-width:0}
+.contact-link>span:first-child{font-size:1.35rem}
+.contact-link small{display:block;color:var(--muted);overflow-wrap:anywhere;margin-top:3px}
+.contact-link b{display:block}
+</style>
+</head>
+<body>
+<div class="band"></div>
+<header><div class="hwrap">
+  <div class="brand" data-act="go" data-v="home">IMPAMO <span>PLATFORM</span></div>
+  <select class="lang" id="langSel" aria-label="Language">
+    <option value="rw">🌐 Kinyarwanda</option><option value="en">🌐 English</option>
+    <option value="fr">🌐 Français</option><option value="sw">🌐 Kiswahili</option>
+  </select>
+  <button class="theme-toggle" id="themeToggle" type="button" data-act="theme" aria-label="Switch colour theme" title="Switch light/dark mode">☾</button>
+  <button class="hbtn" id="installApp" type="button" hidden>⬇️ Install app</button>
+  <span id="authBtns"></span>
+</div></header>
+<div class="navwrap"><div class="navin"><nav id="nav"></nav></div></div>
+<main id="app"></main>
+<div id="modalRoot"></div>
+<div id="toast"></div>
+
+<script>
+/* ================= STORAGE (localStorage with safe fallback) ================= */
+const store=(()=>{let mem={},ok=true;
+  try{localStorage.setItem('__t','1');localStorage.removeItem('__t')}catch(e){ok=false}
+  return{
+    get(k,d){try{if(ok){const v=localStorage.getItem(k);return v?JSON.parse(v):d}}catch(e){}return k in mem?mem[k]:d},
+    set(k,v){if(ok){try{localStorage.setItem(k,JSON.stringify(v));return}catch(e){toast('Storage full / Ububiko bwuzuye')}}mem[k]=v}
+  }})();
+
+/* ================= TRANSLATIONS ================= */
+const L={
+rw:{home:'Ahabanza',products:'Isoko ryacu',connections:'Umuyoboro w’inshuti',messages:'Ubutumwa bwihariye',about:'Ibyerekeye',settings:'Igenamiterere',
+ login:'Injira muri konti',logout:'Sohoka',register:'Fungura konti yawe',
+ welcome:'Murakaza neza kuri Impamo — isoko ryanyu, amahirwe yanyu.',
+ regmsg:'Impamo ni urubuga rw’ikoranabuhanga ruhuza abaguzi n’abacuruzi. Reba ibicuruzwa bitandukanye, shyira ku isoko ibyo ugurisha, menyesha abantu ibikorwa byawe, shaka abakiriya bashya kandi uvugane n’abacuruzi mu buryo bworoshye.',
+ browse:'Sura isoko ry’ibicuruzwa',all:'Byose',cat_shoes:'Inkweto',cat_clothes:'Imyenda',cat_hats:'Ingofero',cat_other:'Ibindi',
+ search:'Shakisha igicuruzwa...',order:'Gura / Tumiza',loginToOrder:'Banza winjire cyangwa ufungure konti kugira ngo ubone gutumiza.',
+ qty:'Ingano',size:'Size',sizes:'Size zihari',cat:'Ubwoko',price:'Igiciro (RWF)',desc:'Ibisobanuro',name:'Izina ry\'igicuruzwa',photo:'Ifoto',
+ publish:'Shyira ku isoko',myProducts:'Ibicuruzwa byanjye',del:'Siba',noItems:'Nta bicuruzwa biragaragara.',
+ first:'Izina rya mbere',middle:'Izina ryo hagati',last:'Izina rya nyuma',user:'Izina ukoresha (username)',pw:'Ijambo ry\'ibanga',pw2:'Subiramo ijambo ry\'ibanga',
+ pwRule:'Imibare 8 cyangwa irenga, harimo inyuguti nkuru, into n\'umubare. Urugero: Kamana@123',
+ phone:'Telefoni',email:'Email',sell:'Nshaka no gucuruza',soc:'Imbuga nkoranyambaga (si ngombwa)',save:'Bika',
+ haveAcc:'Usanzwe ufite konti?',noAcc:'Nta konti ufite?',forgot:'Wibagiwe ijambo ry\'ibanga?',sendCode:'Ohereza kode',code:'Kode wahawe',newPw:'Ijambo rishya',
+ resetDone:'Ijambo ry\'ibanga ryahindutse. Injira.',codeSent:'Kode yoherejwe kuri telefoni/email yawe.',badCode:'Kode siyo.',
+ invalid:'Izina cyangwa ijambo ry\'ibanga si byo.',exists:'Iryo zina ukoresha rirakoreshwa.',fill:'Uzuza ibisabwa byose.',noMatch:'Amagambo y\'ibanga ntahura.',
+ welcomeBack:'Murakaza neza',sessionOld:'Hashize iminsi 3, ongera winjire.',
+ connect:'Saba ubucuti',sent:'Byasabwe',accept:'Emera',decline:'Anga',friends:'Inshuti zawe',requests:'Ubusabe bw\'ubucuti',people:'Abantu washaka kumenya',
+ chat:'Ganira',sendMsg:'Ohereza',typeMsg:'Andika ubutumwa...',noChat:'Hitamo inshuti muganire.',back:'Subira inyuma',
+ aboutT:'Menya Impamo',aboutTxt:'Impamo ni urubuga rw’isoko ryo kuri murandasi rugamije guhuza abaguzi n’abacuruzi ahantu hamwe horoshye gukoresha. Dufasha abantu n’ibigo kumenyekanisha ibicuruzwa byabo, kugera ku bakiriya bashya, kuvumbura ibicuruzwa bitandukanye no kuvugana mu buryo butaziguye. Intego yacu ni koroshya kugura no kugurisha, guteza imbere ubucuruzi no gufungura amahirwe mashya binyuze mu ikoranabuhanga.',
+ contactT:'Twandikire',yourMsg:'Ubutumwa bwawe',msgSent:'Ubutumwa bwawe bwoherejwe.',
+ profile:'Konti yanjye',editProfile:'Hindura profile',sellTools:'Shyira igicuruzwa cyawe ku isoko',orders:'Ibyo natumije',received:'Ibyo abandi bantumyeho',
+ orderOk:'Itumizwa ryakozwe. Umucuruzi arakumenyesha.',viewProf:'Reba profile',bio:'Ibyerekeye wowe',
+ done:'Byarangiye',status_new:'Bishya',status_done:'Byarangiye',becomeSeller:'Tangiza ubucuruzi bwawe kuri Impamo',by:'Na',seller:'Umucuruzi',
+ saved:'Byabitswe.',posted:'Igicuruzwa cyashyizweho.',add:'Ongeramo',noPhoto:'Hitamo ifoto.',closeT:'Funga',deleteAccount:'Siba konti yanjye',deleteWarning:'Gusiba konti bizakuraho profile yawe, ibicuruzwa, ubutumwa n’amakuru ajyanye na konti yawe kuri iki gikoresho. Ntibishobora gusubizwa.',confirmDelete:'Yego, siba konti yanjye',accountDeleted:'Konti yawe yasibwe.'},
+en:{home:'Home',products:'Marketplace',connections:'My Network',messages:'Private Messages',about:'About',settings:'Settings',
+ login:'Sign In',logout:'Log out',register:'Create Your Account',
+ welcome:'Welcome to Impamo — Your Marketplace, Your Opportunities.',
+ regmsg:'Discover a smarter way to shop and sell. Impamo brings buyers and sellers together in one convenient online marketplace. Explore a wide range of products, showcase what you sell, promote your business, reach new customers and connect directly with sellers.',
+ browse:'Explore the Marketplace',all:'All',cat_shoes:'Shoes',cat_clothes:'Clothes',cat_hats:'Hats',cat_other:'Other',
+ search:'Search products...',order:'Order now',loginToOrder:'Log in or create an account first to place an order.',
+ qty:'Quantity',size:'Size',sizes:'Available sizes',cat:'Category',price:'Price (RWF)',desc:'Description',name:'Product name',photo:'Photo',
+ publish:'Publish to market',myProducts:'My products',del:'Delete',noItems:'No products yet.',
+ first:'First name',middle:'Middle name',last:'Last name',user:'Username',pw:'Password',pw2:'Repeat password',
+ pwRule:'At least 8 characters with an uppercase letter, a lowercase letter and a number. Example: Kamana@123',
+ phone:'Phone number',email:'Email',sell:'I also want to sell',soc:'Social media (optional)',save:'Save',
+ haveAcc:'Already have an account?',noAcc:'No account yet?',forgot:'Forgot password?',sendCode:'Send code',code:'Verification code',newPw:'New password',
+ resetDone:'Password changed. Please log in.',codeSent:'A code was sent to your phone/email.',badCode:'Wrong code.',
+ invalid:'Wrong username or password.',exists:'That username is taken.',fill:'Please fill in all required fields.',noMatch:'Passwords do not match.',
+ welcomeBack:'Welcome',sessionOld:'3 days passed, please log in again.',
+ connect:'Connect',sent:'Requested',accept:'Accept',decline:'Decline',friends:'Your connections',requests:'Connection requests',people:'People you may know',
+ chat:'Chat',sendMsg:'Send',typeMsg:'Type a message...',noChat:'Pick a connection to chat.',back:'Back',
+ aboutT:'About Impamo',aboutTxt:'Impamo is a digital marketplace designed to connect buyers and sellers through a simple, convenient and accessible online platform. We help individuals and businesses showcase their products, reach potential customers, discover new products and communicate directly. Our mission is to make buying and selling easier, support business growth and create more opportunities through digital commerce.',
+ contactT:'Contact us',yourMsg:'Your message',msgSent:'Your message was sent.',
+ profile:'My account',editProfile:'Edit profile',sellTools:'Publish Your Product',orders:'My orders',received:'Orders I received',
+ orderOk:'Order placed. The seller will contact you.',viewProf:'View profile',bio:'About you',
+ done:'Done',status_new:'New',status_done:'Done',becomeSeller:'Become a Seller on Impamo',by:'By',seller:'Seller',
+ saved:'Saved.',posted:'Product posted.',add:'Add',noPhoto:'Choose a photo.',closeT:'Close',deleteAccount:'Delete my account',deleteWarning:'Deleting your account removes your profile, products, messages and account-related records stored by this website on this device. This cannot be undone.',confirmDelete:'Yes, delete my account',accountDeleted:'Your account has been deleted.'},
+fr:{home:'Accueil',products:'Marché en ligne',connections:'Mon réseau',messages:'Messages privés',about:'À propos',settings:'Paramètres',
+ login:'Se connecter',logout:'Déconnexion',register:'Créer votre compte',
+ welcome:'Bienvenue sur Impamo — votre marché, vos opportunités.',
+ regmsg:'Découvrez une manière plus simple d’acheter et de vendre. Impamo réunit acheteurs et vendeurs sur une plateforme en ligne pratique. Explorez une variété de produits, présentez vos articles, faites connaître votre activité, trouvez de nouveaux clients et échangez directement avec les vendeurs.',
+ browse:'Explorer le marché',all:'Tout',cat_shoes:'Chaussures',cat_clothes:'Vêtements',cat_hats:'Chapeaux',cat_other:'Autres',
+ search:'Rechercher...',order:'Commander',loginToOrder:'Connectez-vous ou créez un compte pour commander.',
+ qty:'Quantité',size:'Taille',sizes:'Tailles disponibles',cat:'Catégorie',price:'Prix (RWF)',desc:'Description',name:'Nom du produit',photo:'Photo',
+ publish:'Publier',myProducts:'Mes produits',del:'Supprimer',noItems:'Aucun produit.',
+ first:'Prénom',middle:'Deuxième nom',last:'Nom de famille',user:'Nom d\'utilisateur',pw:'Mot de passe',pw2:'Répéter le mot de passe',
+ pwRule:'8 caractères minimum avec majuscule, minuscule et chiffre. Exemple : Kamana@123',
+ phone:'Téléphone',email:'Email',sell:'Je veux aussi vendre',soc:'Réseaux sociaux (facultatif)',save:'Enregistrer',
+ haveAcc:'Déjà un compte ?',noAcc:'Pas de compte ?',forgot:'Mot de passe oublié ?',sendCode:'Envoyer le code',code:'Code de vérification',newPw:'Nouveau mot de passe',
+ resetDone:'Mot de passe changé. Connectez-vous.',codeSent:'Un code a été envoyé à votre téléphone/email.',badCode:'Code incorrect.',
+ invalid:'Identifiants incorrects.',exists:'Ce nom d\'utilisateur existe déjà.',fill:'Remplissez tous les champs requis.',noMatch:'Les mots de passe diffèrent.',
+ welcomeBack:'Bienvenue',sessionOld:'3 jours écoulés, reconnectez-vous.',
+ connect:'Ajouter',sent:'Demandé',accept:'Accepter',decline:'Refuser',friends:'Vos relations',requests:'Demandes',people:'Personnes à connaître',
+ chat:'Discuter',sendMsg:'Envoyer',typeMsg:'Écrire un message...',noChat:'Choisissez une relation pour discuter.',back:'Retour',
+ aboutT:'À propos d’Impamo',aboutTxt:'Impamo est une place de marché numérique conçue pour mettre en relation acheteurs et vendeurs sur une plateforme simple, pratique et accessible. Nous aidons les particuliers et les entreprises à présenter leurs produits, à toucher de nouveaux clients, à découvrir des articles et à communiquer directement. Notre mission est de faciliter les achats et les ventes, de soutenir la croissance des activités et de créer de nouvelles opportunités grâce au commerce numérique.',
+ contactT:'Contactez-nous',yourMsg:'Votre message',msgSent:'Message envoyé.',
+ profile:'Mon compte',editProfile:'Modifier le profil',sellTools:'Publier votre produit',orders:'Mes commandes',received:'Commandes reçues',
+ orderOk:'Commande envoyée. Le vendeur vous contactera.',viewProf:'Voir le profil',bio:'À propos de vous',
+ done:'Terminé',status_new:'Nouveau',status_done:'Terminé',becomeSeller:'Devenir vendeur sur Impamo',by:'Par',seller:'Vendeur',
+ saved:'Enregistré.',posted:'Produit publié.',add:'Ajouter',noPhoto:'Choisissez une photo.',closeT:'Fermer',deleteAccount:'Supprimer mon compte',deleteWarning:'La suppression efface votre profil, vos produits, messages et données liées au compte enregistrées par ce site sur cet appareil. Cette action est irréversible.',confirmDelete:'Oui, supprimer mon compte',accountDeleted:'Votre compte a été supprimé.'},
+sw:{home:'Nyumbani',products:'Soko la bidhaa',connections:'Mtandao wangu',messages:'Ujumbe binafsi',about:'Kuhusu',settings:'Mipangilio',
+ login:'Ingia kwenye akaunti',logout:'Toka',register:'Fungua akaunti yako',
+ welcome:'Karibu Impamo — soko lako, fursa zako.',
+ regmsg:'Gundua njia rahisi zaidi ya kununua na kuuza. Impamo inawaunganisha wanunuzi na wauzaji kwenye soko la mtandaoni linalofikika kwa urahisi. Angalia bidhaa mbalimbali, tangaza bidhaa zako na biashara yako, wafikie wateja wapya na wasiliana moja kwa moja na wauzaji.',
+ browse:'Tembelea soko la bidhaa',all:'Zote',cat_shoes:'Viatu',cat_clothes:'Nguo',cat_hats:'Kofia',cat_other:'Nyingine',
+ search:'Tafuta bidhaa...',order:'Agiza sasa',loginToOrder:'Ingia au fungua akaunti kwanza ili kuagiza.',
+ qty:'Idadi',size:'Saizi',sizes:'Saizi zilizopo',cat:'Aina',price:'Bei (RWF)',desc:'Maelezo',name:'Jina la bidhaa',photo:'Picha',
+ publish:'Weka sokoni',myProducts:'Bidhaa zangu',del:'Futa',noItems:'Hakuna bidhaa bado.',
+ first:'Jina la kwanza',middle:'Jina la kati',last:'Jina la mwisho',user:'Jina la mtumiaji',pw:'Nenosiri',pw2:'Rudia nenosiri',
+ pwRule:'Angalau herufi 8 zenye herufi kubwa, ndogo na namba. Mfano: Kamana@123',
+ phone:'Simu',email:'Barua pepe',sell:'Nataka pia kuuza',soc:'Mitandao ya kijamii (si lazima)',save:'Hifadhi',
+ haveAcc:'Una akaunti tayari?',noAcc:'Huna akaunti?',forgot:'Umesahau nenosiri?',sendCode:'Tuma msimbo',code:'Msimbo wa uthibitisho',newPw:'Nenosiri jipya',
+ resetDone:'Nenosiri limebadilishwa. Ingia.',codeSent:'Msimbo umetumwa kwa simu/barua pepe yako.',badCode:'Msimbo si sahihi.',
+ invalid:'Jina au nenosiri si sahihi.',exists:'Jina hilo limeshatumika.',fill:'Jaza sehemu zote zinazohitajika.',noMatch:'Manenosiri hayalingani.',
+ welcomeBack:'Karibu',sessionOld:'Siku 3 zimepita, ingia tena.',
+ connect:'Omba urafiki',sent:'Imeombwa',accept:'Kubali',decline:'Kataa',friends:'Marafiki zako',requests:'Maombi ya urafiki',people:'Watu unaoweza kuwajua',
+ chat:'Ongea',sendMsg:'Tuma',typeMsg:'Andika ujumbe...',noChat:'Chagua rafiki mzungumze.',back:'Rudi',
+ aboutT:'Kuhusu Impamo',aboutTxt:'Impamo ni soko la kidijitali lililoundwa kuwaunganisha wanunuzi na wauzaji kupitia jukwaa rahisi na linalofikika. Tunawasaidia watu binafsi na biashara kuonyesha bidhaa zao, kuwafikia wateja wapya, kugundua bidhaa mbalimbali na kuwasiliana moja kwa moja. Dhamira yetu ni kurahisisha ununuzi na mauzo, kusaidia biashara kukua na kuunda fursa zaidi kupitia biashara ya kidijitali.',
+ contactT:'Wasiliana nasi',yourMsg:'Ujumbe wako',msgSent:'Ujumbe umetumwa.',
+ profile:'Akaunti yangu',editProfile:'Hariri wasifu',sellTools:'Chapisha bidhaa yako',orders:'Oda zangu',received:'Oda nilizopokea',
+ orderOk:'Oda imetumwa. Muuzaji atawasiliana nawe.',viewProf:'Tazama wasifu',bio:'Kukuhusu',
+ done:'Imekamilika',status_new:'Mpya',status_done:'Imekamilika',becomeSeller:'Kuwa muuzaji kwenye Impamo',by:'Na',seller:'Muuzaji',
+ saved:'Imehifadhiwa.',posted:'Bidhaa imewekwa.',add:'Ongeza',noPhoto:'Chagua picha.',closeT:'Funga',deleteAccount:'Futa akaunti yangu',deleteWarning:'Kufuta akaunti kutaondoa wasifu wako, bidhaa, ujumbe na taarifa zinazohusiana na akaunti zilizohifadhiwa na tovuti hii kwenye kifaa hiki. Huwezi kutendua hatua hii.',confirmDelete:'Ndiyo, futa akaunti yangu',accountDeleted:'Akaunti yako imefutwa.'}
+};
+let lang=store.get('impamo_lang','rw');
+const t=k=>(L[lang]&&L[lang][k])||L.en[k]||k;
+let theme=store.get('impamo_theme','light');
+function applyTheme(){
+  document.documentElement.dataset.theme=theme;
+  const b=document.getElementById('themeToggle');
+  if(b){b.textContent=theme==='dark'?'☀':'☾';b.setAttribute('aria-label',theme==='dark'?'Switch to light mode':'Switch to dark mode');b.title=theme==='dark'?'Switch to light mode':'Switch to dark mode'}
+}
+
+/* ================= HELPERS ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const money=n=>Number(n).toLocaleString('en-US')+' RWF';
+const hash=s=>{let h=5381;for(const c of 'impamo:'+s)h=((h<<5)+h+c.charCodeAt(0))|0;return String(h)}; // demo only: use a real server-side hash in production
+const PW=/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+const CATS=['shoes','clothes','hats','other'];
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2800)}
+function ph(emoji,c){const s=`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="${c}"/><text x="200" y="250" font-size="160" text-anchor="middle">${emoji}</text></svg>`;return 'data:image/svg+xml;utf8,'+encodeURIComponent(s)}
+
+/* ================= DATA ================= */
+function seed(){
+  const mk=(id,f,m,l,u,phone,bio,soc)=>({id,first:f,middle:m,last:l,username:u,pw:hash('Demo@1234'),phone,email:u+'@example.com',bio,seller:true,social:soc||{},at:Date.now()});
+  const users=[
+    mk('u1','Uwase','','Aline','aline_shoes','0780000001','Inkweto nziza zo ku rwego rwiza i Huye.',{instagram:'https://instagram.com/'}),
+    mk('u2','Mugisha','Jean','Paul','paul_style','0780000002','Imyenda igezweho ku giciro cyiza.',{facebook:'https://facebook.com/'}),
+    mk('u3','Ingabire','','Diane','diane_hats','0780000003','Ingofero n\'ibindi bikoresho by\'imitako.',{whatsapp:'https://wa.me/250780000003'})];
+  const p=(u,n,c,pr,s,d,e,col)=>({id:uid(),uid:u,name:n,cat:c,price:pr,sizes:s,desc:d,img:ph(e,col),at:Date.now()});
+  const products=[
+    p('u1','Sneakers z\'abagabo','shoes',25000,'40, 41, 42, 43','Sneakers zikomeye kandi zoroshye.','👟','#d8ead9'),
+    p('u1','Inkweto z\'abagore','shoes',18000,'36, 37, 38, 39','Inkweto z\'abagore zijyanye n\'igihe.','👠','#f7dcd2'),
+    p('u1','Amasandari','shoes',9000,'38, 40, 42','Amasandari yo kwambara buri munsi.','🩴','#fbe9b7'),
+    p('u2','Ishati y\'akazi','clothes',15000,'M, L, XL','Ishati nziza yo kujya ku kazi.','👔','#d6e4f2'),
+    p('u2','Robe y\'ibirori','clothes',32000,'S, M, L','Robe yo mu birori.','👗','#f2d6e6'),
+    p('u2','Jean','clothes',20000,'30, 32, 34, 36','Jean ikomeye kandi iramba.','👖','#d9dcf0'),
+    p('u3','Ingofero ya Cap','hats',6000,'Free size','Cap y\'imikino n\'umunsi wose.','🧢','#fde3c4'),
+    p('u3','Ingofero y\'izuba','hats',8000,'Free size','Irinda izuba ku rugendo.','👒','#e8f0c9'),
+    p('u3','Isakoshi','other',12000,'','Isakoshi ikomeye ku bagore.','👜','#f0d9d9')];
+  return{users,products,conns:[],msgs:[],orders:[],contacts:[]};
+}
+let D=store.get('impamo_db',null)||seed();
+const save=()=>store.set('impamo_db',D);
+// One-time cleanup: remove the specifically requested legacy 'Come Only' account and its linked records.
+const normalizeAccountLabel=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const legacyComeOnly=D.users.find(u=>normalizeAccountLabel([u.first,u.middle,u.last].filter(Boolean).join(' '))==='comeonly'||normalizeAccountLabel(u.username)==='comeonly');
+if(legacyComeOnly){
+  const oldId=legacyComeOnly.id;
+  const ownedProductIds=D.products.filter(p=>p.uid===oldId).map(p=>p.id);
+  D.users=D.users.filter(u=>u.id!==oldId);
+  D.products=D.products.filter(p=>p.uid!==oldId);
+  D.orders=D.orders.filter(o=>o.buyer!==oldId&&o.seller!==oldId&&!ownedProductIds.includes(o.pid));
+  D.conns=D.conns.filter(c=>c.a!==oldId&&c.b!==oldId);
+  D.msgs=D.msgs.filter(m=>m.f!==oldId&&m.t!==oldId);
+  const oldSession=store.get('impamo_session',null);
+  if(oldSession&&oldSession.uid===oldId)store.set('impamo_session',null);
+}
+save();
+
+let S=store.get('impamo_session',null); // {uid,last}
+if(S&&Date.now()-S.last>3*864e5){S=null;store.set('impamo_session',null);setTimeout(()=>toast(t('sessionOld')),400)}
+const me=()=>S&&D.users.find(u=>u.id===S.uid);
+const touch=()=>{if(S){S.last=Date.now();store.set('impamo_session',S)}};
+const U=id=>D.users.find(u=>u.id===id);
+const fullName=u=>[u.first,u.middle,u.last].filter(Boolean).join(' ');
+const ini=u=>(u.first[0]||'?').toUpperCase();
+const rel=(a,b)=>{const c=D.conns.find(c=>(c.a===a&&c.b===b)||(c.a===b&&c.b===a));if(!c)return'none';if(c.ok)return'friends';return c.a===a?'sent':'received'};
+const friendsOf=id=>D.conns.filter(c=>c.ok&&(c.a===id||c.b===id)).map(c=>c.a===id?c.b:c.a);
+
+/* ================= ROUTER ================= */
+let V={v:'home',p:null,cat:'all',q:'',tab:'login',chat:null};
+let pendingImg=null,pendingProd=null;
+function go(v,p){V.v=v;V.p=p||null;touch();render();window.scrollTo(0,0)}
+
+/* ================= RENDER ================= */
+function render(){
+  $('#langSel').value=lang;document.documentElement.lang=lang;applyTheme();
+  const u=me();
+  $('#authBtns').innerHTML=u?`<button class="hbtn" data-act="logout">${t('logout')}</button>`
+    :`<button class="hbtn" data-act="auth" data-tab="login">${t('login')}</button> <button class="hbtn solid" data-act="auth" data-tab="register">${t('register')}</button>`;
+  const items=[['home','⌂','home'],['products','▦','products'],['connections','♧','connections'],['messages','✉','messages'],['about','ⓘ','about'],['settings','⚙','settings']];
+  const pend=u?D.conns.filter(c=>!c.ok&&c.b===u.id).length:0;
+  $('#nav').innerHTML=items.map(([k,i,l])=>`<button class="${V.v===k?'on':''}" data-act="go" data-v="${k}"><i>${i}</i>${t(l)}${k==='connections'&&pend?`<span class="pill">${pend}</span>`:''}</button>`).join('');
+  const views={home:vHome,products:vProducts,connections:vConn,messages:vMsgs,about:vAbout,settings:vSettings,profile:vProfile};
+  $('#app').innerHTML=(views[V.v]||vHome)();
+}
+
+function pcard(p){
+  return `<div class="pc" data-act="open" data-id="${p.id}" tabindex="0">
+    <img src="${p.img}" alt="${esc(p.name)}" loading="lazy">
+    <div class="b"><div class="n">${esc(p.name)}</div><div class="price">${money(p.price)}</div>
+    ${p.sizes?`<span class="tag">${t('size')}: ${esc(p.sizes)}</span>`:''}</div></div>`;
+}
+
+function vHome(){
+  const u=me();
+  const sellers=D.users.filter(x=>x.seller&&D.products.some(p=>p.uid===x.id));
+  return `<section class="hero"><div class="band"></div><div class="in">
+    <h1>${t('welcome')}</h1><p>${t('regmsg')}</p>
+    ${u?`<button class="btn sun" data-act="go" data-v="products">${t('browse')}</button>`
+       :`<button class="btn sun" data-act="auth" data-tab="register">${t('register')}</button> <button class="btn ghost" style="color:#fff;border-color:#fff" data-act="go" data-v="products">${t('browse')}</button>`}
+  </div></section>`+
+  (sellers.length?sellers.map(s=>{
+    const ps=D.products.filter(p=>p.uid===s.id).sort((a,b)=>b.at-a.at);
+    return `<article class="card seller">
+      <div class="shead"><div class="avatar">${ini(s)}</div>
+        <div style="flex:1;min-width:0"><div class="sname" data-act="user" data-id="${s.id}">${esc(fullName(s))}</div><div class="sub">@${esc(s.username)} · ${ps.length} ${t('products').toLowerCase()}</div></div>
+        <button class="btn ghost sm" data-act="user" data-id="${s.id}">${t('viewProf')}</button></div>
+      <div class="strip-wrap"><button class="arrow l" data-act="scroll" data-id="${s.id}" data-dir="-1" aria-label="Previous">◀</button>
+      <div class="strip" id="strip-${s.id}">${ps.map(pcard).join('')}</div>
+      <button class="arrow r" data-act="scroll" data-id="${s.id}" data-dir="1" aria-label="Next">▶</button></div></article>`}).join('')
+  :`<div class="empty">${t('noItems')}</div>`);
+}
+
+function vProducts(){
+  const list=D.products.filter(p=>(V.cat==='all'||p.cat===V.cat)&&(!V.q||(p.name+' '+p.desc).toLowerCase().includes(V.q.toLowerCase()))).sort((a,b)=>b.at-a.at);
+  return `<h2>${t('products')}</h2>
+  <input id="q" type="search" placeholder="${t('search')}" value="${esc(V.q)}" style="margin-bottom:10px">
+  <div class="chips">${['all',...CATS].map(c=>`<button class="chip ${V.cat===c?'on':''}" data-act="cat" data-c="${c}">${c==='all'?t('all'):t('cat_'+c)}</button>`).join('')}</div>
+  ${list.length?`<div class="grid">${list.map(pcard).join('')}</div>`:`<div class="empty">${t('noItems')}</div>`}`;
+}
+
+function socLinks(u){
+  const m={facebook:'Facebook',instagram:'Instagram',whatsapp:'WhatsApp',x:'X'};
+  return Object.entries(u.social||{}).filter(([k,v])=>v&&m[k]).map(([k,v])=>`<a href="${esc(v)}" target="_blank" rel="noopener">${m[k]}</a>`).join('');
+}
+
+function vProfile(){
+  const u=U(V.p);if(!u)return `<div class="empty">—</div>`;
+  const cur=me(),ps=D.products.filter(p=>p.uid===u.id);
+  const r=cur?rel(cur.id,u.id):'none';
+  let btn='';
+  if(!cur||cur.id!==u.id){
+    btn=r==='friends'?`<button class="btn sm" data-act="chat" data-id="${u.id}">${t('chat')}</button>`
+      :r==='sent'?`<button class="btn ghost sm" disabled>${t('sent')}</button>`
+      :r==='received'?`<button class="btn sm" data-act="accept" data-id="${u.id}">${t('accept')}</button>`
+      :`<button class="btn sm" data-act="connect" data-id="${u.id}">${t('connect')}</button>`;
+  }
+  return `<button class="btn ghost sm" data-act="go" data-v="home">← ${t('back')}</button>
+  <div class="card" style="margin-top:12px"><div style="display:flex;gap:14px;align-items:center"><div class="avatar lg">${ini(u)}</div>
+    <div><h2 style="margin:0">${esc(fullName(u))}</h2><div class="sub">@${esc(u.username)}</div>
+    <div class="soc" style="margin-top:6px">${socLinks(u)}</div></div></div>
+    ${u.bio?`<p style="margin-top:12px">${esc(u.bio)}</p>`:''}
+    <div style="margin-top:12px">${btn}</div></div>
+  <h2>${t('myProducts')} (${ps.length})</h2>
+  ${ps.length?`<div class="grid">${ps.map(pcard).join('')}</div>`:`<div class="empty">${t('noItems')}</div>`}`;
+}
+
+function vConn(){
+  const u=me();if(!u)return gate();
+  const req=D.conns.filter(c=>!c.ok&&c.b===u.id).map(c=>c.a);
+  const fr=friendsOf(u.id);
+  const others=D.users.filter(x=>x.id!==u.id&&rel(u.id,x.id)==='none'||(x.id!==u.id&&rel(u.id,x.id)==='sent'));
+  const row=(x,btns)=>`<div class="person"><div class="avatar">${ini(x)}</div><div class="grow"><div class="sname" data-act="user" data-id="${x.id}">${esc(fullName(x))}</div><div class="sub">@${esc(x.username)}</div></div>${btns}</div>`;
+  return `${req.length?`<div class="card"><h2>${t('requests')}</h2>${req.map(id=>row(U(id),`<button class="btn sm" data-act="accept" data-id="${id}">${t('accept')}</button> <button class="btn ghost sm" data-act="decline" data-id="${id}">${t('decline')}</button>`)).join('')}</div>`:''}
+  <div class="card"><h2>${t('friends')} (${fr.length})</h2>${fr.length?fr.map(id=>row(U(id),`<button class="btn sm" data-act="chat" data-id="${id}">💬 ${t('chat')}</button>`)).join(''):`<div class="empty">—</div>`}</div>
+  <div class="card"><h2>${t('people')}</h2>${others.map(x=>row(x,rel(u.id,x.id)==='sent'?`<button class="btn ghost sm" disabled>${t('sent')}</button>`:`<button class="btn sm" data-act="connect" data-id="${x.id}">${t('connect')}</button>`)).join('')||`<div class="empty">—</div>`}</div>`;
+}
+
+function vMsgs(){
+  const u=me();if(!u)return gate();
+  const fr=friendsOf(u.id);
+  if(V.chat&&fr.includes(V.chat)){
+    const o=U(V.chat);
+    const ms=D.msgs.filter(m=>(m.f===u.id&&m.t===o.id)||(m.f===o.id&&m.t===u.id)).sort((a,b)=>a.at-b.at);
+    return `<div class="card"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><button class="btn ghost sm" data-act="chatback">←</button><div class="avatar">${ini(o)}</div><b>${esc(fullName(o))}</b></div>
+    <div class="chat"><div class="msgs" id="msgs">${ms.map(m=>`<div class="bub ${m.f===u.id?'me':''}">${esc(m.x)}</div>`).join('')}</div>
+    <form data-form="msg"><input name="x" placeholder="${t('typeMsg')}" autocomplete="off" required><button class="btn">${t('sendMsg')}</button></form></div></div>`;
+  }
+  return `<div class="card"><h2>${t('messages')}</h2>${fr.length?fr.map(id=>{const x=U(id);
+    const last=D.msgs.filter(m=>(m.f===u.id&&m.t===id)||(m.f===id&&m.t===u.id)).sort((a,b)=>b.at-a.at)[0];
+    return `<div class="person" data-act="chat" data-id="${id}" style="cursor:pointer"><div class="avatar">${ini(x)}</div><div class="grow"><b>${esc(fullName(x))}</b><div class="sub">${last?esc(last.x.slice(0,50)):'—'}</div></div></div>`}).join(''):`<div class="empty">${t('noChat')}</div>`}</div>`;
+}
+
+function vAbout(){
+  const copy={
+    rw:{
+      intro:"Impamo ni urubuga rw'ikoranabuhanga rugamije guhuza abaguzi n'abacuruzi ahantu hamwe. Dufasha abacuruzi kumenyekanisha ibicuruzwa byabo no kugera ku bakiriya benshi, naho abaguzi bakabona ibicuruzwa bitandukanye kandi bakavugana n'abacuruzi.",
+      mission:"Intego yacu",missionText:"Koroshya ubucuruzi, guteza imbere abacuruzi no gufasha abaguzi kubona ibyo bakeneye hifashishijwe ikoranabuhanga.",
+      services:"Serivisi za Impamo",items:["Kureba no gushakisha ibicuruzwa mu byiciro bitandukanye.","Gufungura konti no gukora umwirondoro wawe.","Kwerekana ibicuruzwa, amafoto, ibisobanuro n'ibiciro.","Guhuza abakoresha urubuga no koherezanya ubutumwa.","Gutumiza ibicuruzwa no gukurikirana ibyo watumije."],
+      trust:"Umutekano n'ubwizerane",trustText:"Rinda ijambo ry'ibanga n'amakuru ya konti yawe. Banza ugenzure amakuru y'igicuruzwa n'umucuruzi mbere yo kwishyura. Iyi verisiyo ikoresha ububiko bwa browser; seriveri itekanye irakenewe mbere yo gutangira kwakira ibikorwa nyakuri by'ubucuruzi.",
+      contact:"Twandikire",contactText:"Ufite ikibazo, igitekerezo cyangwa ukeneye ubufasha? Twandikire kuri telefoni cyangwa imeri biri hano.",
+      location:"Umujyi wa Kigali, Rwanda",owner:"Nyiri urubuga"
+    },
+    en:{
+      intro:"Impamo is a digital marketplace that brings buyers and sellers together in one convenient place. We help sellers showcase products and reach more customers, while buyers can discover products, compare options and communicate with sellers.",
+      mission:"Our mission",missionText:"To make commerce easier, support business growth and help customers find what they need through accessible digital tools.",
+      services:"What you can do on Impamo",items:["Browse and search products across different categories.","Create an account and build your user profile.","Showcase products with photos, descriptions and prices.","Connect with other users and exchange messages.","Place product orders and keep track of your orders."],
+      trust:"Safety and trust",trustText:"Keep your password and account details private. Verify product and seller information before making a payment. This current version stores demo data in the browser; a secure server is needed before real transactions and automated notifications can be supported.",
+      contact:"Contact us",contactText:"Have a question, suggestion or need assistance? Contact the Impamo team by phone or email.",
+      location:"Kigali City, Rwanda",owner:"Platform owner"
+    },
+    fr:{
+      intro:"Impamo est une place de marché numérique qui rapproche les acheteurs et les vendeurs. Les vendeurs peuvent présenter leurs produits et toucher davantage de clients, tandis que les acheteurs peuvent découvrir des produits et communiquer avec les vendeurs.",
+      mission:"Notre mission",missionText:"Faciliter le commerce, soutenir le développement des entreprises et aider les clients à trouver ce dont ils ont besoin grâce aux outils numériques.",
+      services:"Les services d'Impamo",items:["Parcourir et rechercher des produits dans différentes catégories.","Créer un compte et un profil utilisateur.","Présenter des produits avec photos, descriptions et prix.","Établir des contacts et échanger des messages.","Passer des commandes et suivre leur évolution."],
+      trust:"Sécurité et confiance",trustText:"Gardez votre mot de passe et vos informations privées. Vérifiez les informations du produit et du vendeur avant tout paiement. Cette version de démonstration stocke les données dans le navigateur; un serveur sécurisé est nécessaire pour les transactions réelles et les notifications automatiques.",
+      contact:"Contactez-nous",contactText:"Une question, une suggestion ou besoin d'aide? Contactez l'équipe Impamo par téléphone ou par e-mail.",
+      location:"Ville de Kigali, Rwanda",owner:"Propriétaire de la plateforme"
+    },
+    sw:{
+      intro:"Impamo ni soko la kidijitali linalowaunganisha wanunuzi na wauzaji sehemu moja. Tunawasaidia wauzaji kuonyesha bidhaa zao na kuwafikia wateja wengi zaidi, huku wanunuzi wakigundua bidhaa na kuwasiliana na wauzaji.",
+      mission:"Dhamira yetu",missionText:"Kurahisisha biashara, kusaidia biashara kukua na kuwasaidia wateja kupata wanachohitaji kupitia teknolojia.",
+      services:"Huduma za Impamo",items:["Kutafuta na kuvinjari bidhaa katika makundi mbalimbali.","Kufungua akaunti na kuunda wasifu wako.","Kuonyesha bidhaa pamoja na picha, maelezo na bei.","Kuungana na watumiaji wengine na kutuma ujumbe.","Kuweka oda na kufuatilia oda zako."],
+      trust:"Usalama na uaminifu",trustText:"Weka nenosiri na taarifa za akaunti yako kuwa siri. Hakikisha taarifa za bidhaa na muuzaji kabla ya kulipa. Toleo hili la majaribio huhifadhi data kwenye kivinjari; seva salama inahitajika kwa miamala halisi na arifa za kiotomatiki.",
+      contact:"Wasiliana nasi",contactText:"Una swali, pendekezo au unahitaji msaada? Wasiliana na timu ya Impamo kwa simu au barua pepe.",
+      location:"Jiji la Kigali, Rwanda",owner:"Mmiliki wa jukwaa"
+    }
+  };
+  const c=copy[lang]||copy.en;
+  return `<section class="card about-hero"><span class="eyebrow">IMPAMO PLATFORM</span><h2>${t('aboutT')}</h2><p>${c.intro}</p></section>
+  <section class="card"><h3>🎯 ${c.mission}</h3><p>${c.missionText}</p><h3 style="margin-top:20px">✨ ${c.services}</h3><ul class="about-list">${c.items.map(x=>`<li>${x}</li>`).join('')}</ul></section>
+  <section class="card"><h3>🛡️ ${c.trust}</h3><p>${c.trustText}</p></section>
+  <section class="card contact-card"><h2>📬 ${c.contact}</h2><p>${c.contactText}</p>
+    <div class="contact-details">
+      <div class="contact-link"><span>👤</span><span><b>${c.owner}</b><small>KALISA Come</small></span></div>
+      <a class="contact-link" href="mailto:availablem373@gmail.com"><span>✉️</span><span><b>Email</b><small>availablem373@gmail.com</small></span></a>
+      <a class="contact-link" href="tel:+250782174876"><span>📞</span><span><b>Phone 1</b><small>+250 782 174 876</small></span></a>
+      <a class="contact-link" href="tel:+250738690698"><span>📞</span><span><b>Phone 2</b><small>+250 738 690 698</small></span></a>
+      <div class="contact-link"><span>📍</span><span><b>Location</b><small>${c.location}</small></span></div>
+    </div>
+    <form data-form="contact"><label>${t('first')}<input name="n" required></label><label>${t('email')}<input name="e" type="email" required></label>
+    <label>${t('yourMsg')}<textarea name="m" required></textarea></label><br><button class="btn">${t('sendMsg')}</button></form>
+    <p class="sub" style="margin-top:10px">Submitting this form opens the visitor's email app to send a message to the Impamo owner.</p>
+  </section>`;
+}
+
+function vSettings(){
+  const u=me();if(!u)return gate();
+  const mine=D.products.filter(p=>p.uid===u.id);
+  const myOrders=D.orders.filter(o=>o.buyer===u.id);
+  const recv=D.orders.filter(o=>D.products.find(p=>p.id===o.pid&&p.uid===u.id)||(o.seller===u.id));
+  const ord=(o,showBuyer)=>{const p=D.products.find(p=>p.id===o.pid)||{name:o.pname};const b=U(o.buyer);
+    return `<div class="person"><div class="grow"><b>${esc(p.name)}</b> × ${o.qty}${o.size?` · ${t('size')} ${esc(o.size)}`:''}<div class="sub">${money(o.total)} · ${t('status_'+o.status)}${showBuyer&&b?` · ${esc(fullName(b))} · ${esc(b.phone)}`:''}</div></div>
+    ${showBuyer&&o.status==='new'?`<button class="btn sm" data-act="ordok" data-id="${o.id}">${t('done')}</button>`:''}</div>`};
+  const s=u.social||{};
+  return `<div class="card"><div style="display:flex;gap:12px;align-items:center"><div class="avatar lg">${ini(u)}</div><div><h2 style="margin:0">${esc(fullName(u))}</h2><div class="sub">@${esc(u.username)}</div>
+    <button class="btn ghost sm" style="margin-top:6px" data-act="user" data-id="${u.id}">${t('viewProf')}</button></div></div></div>
+  <div class="card"><h2>${t('editProfile')}</h2><form data-form="profile">
+    <div class="row"><label>${t('first')}<input name="first" value="${esc(u.first)}" required></label><label>${t('middle')}<input name="middle" value="${esc(u.middle)}"></label><label>${t('last')}<input name="last" value="${esc(u.last)}" required></label></div>
+    <div class="row"><label>${t('phone')}<input name="phone" value="${esc(u.phone)}" required></label><label>${t('email')}<input name="email" type="email" value="${esc(u.email)}" required></label></div>
+    <label>${t('bio')}<textarea name="bio">${esc(u.bio)}</textarea></label>
+    <label>${t('soc')}</label><div class="row"><input name="facebook" placeholder="Facebook link" value="${esc(s.facebook)}"><input name="instagram" placeholder="Instagram link" value="${esc(s.instagram)}"><input name="whatsapp" placeholder="WhatsApp link" value="${esc(s.whatsapp)}"><input name="x" placeholder="X link" value="${esc(s.x)}"></div>
+    ${u.seller?'':`<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="seller" style="width:auto;margin:0"> ${t('becomeSeller')}</label>`}
+    <br><button class="btn">${t('save')}</button></form></div>
+  ${u.seller?`<div class="card"><h2>${t('sellTools')}</h2><form data-form="product">
+    <label>${t('name')}<input name="name" required></label>
+    <div class="row"><label>${t('cat')}<select name="cat">${CATS.map(c=>`<option value="${c}">${t('cat_'+c)}</option>`).join('')}</select></label><label>${t('price')}<input name="price" type="number" min="0" required></label></div>
+    <label>${t('sizes')} <span class="hint">(40, 41, 42 / S, M, L)</span><input name="sizes"></label>
+    <label>${t('desc')}<textarea name="desc"></textarea></label>
+    <label>${t('photo')}<input type="file" id="pfile" accept="image/*"></label><img id="pprev" style="max-width:160px;border-radius:10px;margin-top:8px;display:none">
+    <div class="err" id="perr"></div><button class="btn">${t('publish')}</button></form></div>
+  <div class="card"><h2>${t('myProducts')} (${mine.length})</h2>${mine.map(p=>`<div class="person"><img src="${p.img}" alt="" style="width:50px;height:50px;border-radius:8px;object-fit:cover"><div class="grow"><b>${esc(p.name)}</b><div class="sub">${money(p.price)}</div></div><button class="btn danger sm" data-act="delprod" data-id="${p.id}">${t('del')}</button></div>`).join('')||`<div class="empty">${t('noItems')}</div>`}</div>
+  <div class="card"><h2>${t('received')}</h2>${recv.map(o=>ord(o,true)).join('')||`<div class="empty">—</div>`}</div>`:''}
+  <div class="card"><h2>${t('orders')}</h2>${myOrders.map(o=>ord(o,false)).join('')||`<div class="empty">—</div>`}</div>
+  <div class="card" style="border-color:var(--red)"><h2>${t('deleteAccount')}</h2><p class="sub">${t('deleteWarning')}</p><br><button class="btn danger" data-act="deleteAccount">${t('deleteAccount')}</button></div>`;
+}
+
+function gate(){return `<div class="empty"><p>${t('loginToOrder')}</p><br><button class="btn" data-act="auth" data-tab="login">${t('login')}</button> <button class="btn sun" data-act="auth" data-tab="register">${t('register')}</button></div>`}
+
+/* ================= MODALS ================= */
+function modal(html){$('#modalRoot').innerHTML=`<div class="modal-bg" data-act="bg"><div class="modal" role="dialog" aria-modal="true"><button class="x" data-act="close" aria-label="${t('closeT')}">×</button>${html}</div></div>`}
+function closeModal(){$('#modalRoot').innerHTML=''}
+
+function openProduct(id){
+  const p=D.products.find(x=>x.id===id);if(!p)return;const s=U(p.uid);
+  const sz=p.sizes?p.sizes.split(',').map(x=>x.trim()).filter(Boolean):[];
+  modal(`<img class="big" src="${p.img}" alt="${esc(p.name)}"><h2>${esc(p.name)}</h2>
+    <div class="price" style="font-size:1.3rem">${money(p.price)}</div><span class="tag">${t('cat_'+p.cat)}</span>
+    <p style="margin:10px 0">${esc(p.desc)}</p>
+    <div class="person" style="cursor:pointer" data-act="user" data-id="${s.id}"><div class="avatar">${ini(s)}</div><div class="grow"><div class="sub">${t('seller')}</div><b>${esc(fullName(s))}</b></div></div>
+    <form data-form="order" data-id="${p.id}">
+      ${sz.length?`<label>${t('size')}<select name="size">${sz.map(x=>`<option>${esc(x)}</option>`).join('')}</select></label>`:''}
+      <label>${t('qty')}<input type="number" name="qty" value="1" min="1" max="99"></label><br>
+      <button class="btn sun" style="width:100%">${t('order')}</button></form>`);
+}
+
+function passwordField(label,name,autocomplete='off'){
+  return `<label>${label}<span class="password-wrap"><input name="${name}" type="password" autocomplete="${autocomplete}" required><button type="button" class="password-toggle" data-act="togglepw" aria-label="Show password" aria-pressed="false" title="Show password">👁️</button></span></label>`;
+}
+
+function openAuth(tab,msg){
+  V.tab=tab||'login';
+  const tabs=`<div class="tabs"><button class="${V.tab==='login'?'on':''}" data-act="auth" data-tab="login">${t('login')}</button><button class="${V.tab==='register'?'on':''}" data-act="auth" data-tab="register">${t('register')}</button></div>`;
+  let body='';
+  if(V.tab==='login'){
+    body=`${msg?`<p class="hint" style="color:var(--red);font-size:.9rem">${msg}</p>`:''}<form data-form="login"><label>${t('user')}<input name="u" autocomplete="username" required></label>
+    ${passwordField(t('pw'),'p','current-password')}<div class="err" id="aerr"></div>
+    <button class="btn" style="width:100%">${t('login')}</button></form>
+    <p style="margin-top:12px;font-size:.9rem"><a href="#" data-act="auth" data-tab="forgot">${t('forgot')}</a></p>`;
+  }else if(V.tab==='register'){
+    body=`<p class="sub" style="margin:4px 0">${t('regmsg')}</p><form data-form="register">
+    <div class="row"><label>${t('first')}<input name="first" required></label><label>${t('middle')}<input name="middle"></label><label>${t('last')}<input name="last" required></label></div>
+    <label>${t('user')}<input name="u" autocomplete="username" required></label>
+    ${passwordField(t('pw'),'p','new-password')}<span class="hint">🔑 ${t('pwRule')}</span>
+    ${passwordField(t('pw2'),'p2','new-password')}
+    <div class="row"><label>${t('phone')}<input name="phone" type="tel" required></label><label>${t('email')}<input name="email" type="email" required></label></div>
+    <label>${t('soc')}</label><div class="row"><input name="facebook" placeholder="Facebook"><input name="instagram" placeholder="Instagram"><input name="whatsapp" placeholder="WhatsApp"><input name="x" placeholder="X"></div>
+    <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="seller" style="width:auto;margin:0"> ${t('sell')}</label>
+    <div class="err" id="aerr"></div><button class="btn" style="width:100%">${t('register')}</button></form>`;
+  }else{
+    body=`<h2>${t('forgot')}</h2><form data-form="forgot"><label>${t('phone')} / ${t('email')}<input name="c" required></label><div class="err" id="aerr"></div><button class="btn">${t('sendCode')}</button></form>`;
+  }
+  modal(tabs+body);
+}
+
+function openReset(userId){
+  modal(`<h2>${t('forgot')}</h2><form data-form="reset" data-id="${userId}"><label>${t('code')}<input name="code" inputmode="numeric" required></label>
+  ${passwordField(t('newPw'),'p','new-password')}<span class="hint">🔑 ${t('pwRule')}</span><div class="err" id="aerr"></div><button class="btn">${t('save')}</button></form>`);
+}
+
+/* ================= EVENTS ================= */
+const resetCodes={};
+const A={
+  theme:()=>{theme=theme==='dark'?'light':'dark';store.set('impamo_theme',theme);applyTheme()},
+  togglepw:(d,el)=>{
+    const wrap=el.closest('.password-wrap'),input=wrap&&wrap.querySelector('input');
+    if(!input)return;
+    const showing=input.type==='password';
+    input.type=showing?'text':'password';
+    el.textContent=showing?'🙈':'👁️';
+    el.setAttribute('aria-pressed',String(showing));
+    el.setAttribute('aria-label',showing?'Hide password':'Show password');
+    el.title=showing?'Hide password':'Show password';
+    input.focus();
+  },
+  go:d=>go(d.v),
+  user:d=>{closeModal();go('profile',d.id)},
+  scroll:d=>{const e=$('#strip-'+d.id);e&&e.scrollBy({left:d.dir*240,behavior:'smooth'})},
+  open:d=>openProduct(d.id),
+  close:()=>closeModal(),
+  bg:(d,el,e)=>{if(e.target===el)closeModal()},
+  auth:(d,el,e)=>{e.preventDefault();openAuth(d.tab)},
+  logout:()=>{S=null;store.set('impamo_session',null);V.chat=null;render();go('home')},
+  deleteAccount:()=>{
+    const u=me();if(!u)return;
+    if(!window.confirm(t('deleteWarning')+'\n\n'+t('confirmDelete')))return;
+    const id=u.id;
+    const ownedProductIds=D.products.filter(p=>p.uid===id).map(p=>p.id);
+    D.users=D.users.filter(x=>x.id!==id);
+    D.products=D.products.filter(p=>p.uid!==id);
+    D.orders=D.orders.filter(o=>o.buyer!==id&&o.seller!==id&&!ownedProductIds.includes(o.pid));
+    D.conns=D.conns.filter(c=>c.a!==id&&c.b!==id);
+    D.msgs=D.msgs.filter(m=>m.f!==id&&m.t!==id);
+    S=null;store.set('impamo_session',null);save();closeModal();V.chat=null;go('home');toast(t('accountDeleted'));
+  },
+  cat:d=>{V.cat=d.c;render()},
+  connect:d=>{const u=me();if(!u)return openAuth('login',t('loginToOrder'));if(rel(u.id,d.id)==='none'){D.conns.push({a:u.id,b:d.id,ok:false});save();toast(t('sent'))}render()},
+  accept:d=>{const c=D.conns.find(c=>c.a===d.id&&c.b===me().id);if(c){c.ok=true;save()}render()},
+  decline:d=>{D.conns=D.conns.filter(c=>!(c.a===d.id&&c.b===me().id));save();render()},
+  chat:d=>{V.chat=d.id;go('messages')},
+  chatback:()=>{V.chat=null;render()},
+  delprod:d=>{D.products=D.products.filter(p=>p.id!==d.id);save();render()},
+  ordok:d=>{const o=D.orders.find(o=>o.id===d.id);if(o){o.status='done';save()}render()}
+};
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');if(!el)return;
+  const f=A[el.dataset.act];if(f){f(el.dataset,el,e);touch()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('pc'))e.target.click();if(e.key==='Escape')closeModal()});
+document.addEventListener('input',e=>{
+  if(e.target.id==='q'){V.q=e.target.value;const pos=e.target.selectionStart;render();const q=$('#q');q.focus();q.setSelectionRange(pos,pos)}
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='langSel'){lang=e.target.value;store.set('impamo_lang',lang);render()}
+  if(e.target.id==='pfile'){
+    const f=e.target.files[0];if(!f)return;
+    const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
+      const m=800,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');
+      c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+      pendingImg=c.toDataURL('image/jpeg',.8);const p=$('#pprev');p.src=pendingImg;p.style.display='block'};im.src=r.result};r.readAsDataURL(f);
+  }
+});
+
+function afterLogin(u){
+  S={uid:u.id,last:Date.now()};store.set('impamo_session',S);closeModal();render();
+  toast(t('welcomeBack')+', '+u.first);
+  if(pendingProd){const id=pendingProd;pendingProd=null;openProduct(id)}
+}
+const err=m=>{const e=$('#aerr');if(e)e.textContent=m};
+
+const FORMS={
+  login:fd=>{
+    const u=D.users.find(x=>x.username.toLowerCase()===fd.get('u').trim().toLowerCase());
+    if(!u||u.pw!==hash(fd.get('p')))return err(t('invalid'));
+    afterLogin(u);
+  },
+  register:fd=>{
+    const g=k=>(fd.get(k)||'').trim(),un=g('u');
+    if(!g('first')||!g('last')||!un||!g('phone')||!g('email'))return err(t('fill'));
+    if(!PW.test(fd.get('p')))return err(t('pwRule'));
+    if(fd.get('p')!==fd.get('p2'))return err(t('noMatch'));
+    if(D.users.some(x=>x.username.toLowerCase()===un.toLowerCase()))return err(t('exists'));
+    const u={id:uid(),first:g('first'),middle:g('middle'),last:g('last'),username:un,pw:hash(fd.get('p')),phone:g('phone'),email:g('email'),bio:'',
+      seller:!!fd.get('seller'),social:{facebook:g('facebook'),instagram:g('instagram'),whatsapp:g('whatsapp'),x:g('x')},at:Date.now()};
+    D.users.push(u);save();afterLogin(u);
+  },
+  forgot:fd=>{
+    const c=fd.get('c').trim().toLowerCase();
+    const u=D.users.find(x=>x.phone===c||x.email.toLowerCase()===c);
+    if(!u)return err(t('invalid'));
+    const code=String(Math.floor(100000+Math.random()*900000));resetCodes[u.id]=code;
+    // DEMO: with a real backend this code is sent by SMS/email. Here we show it so you can test.
+    openReset(u.id);toast(t('codeSent')+' (demo: '+code+')');
+  },
+  reset:(fd,form)=>{
+    const id=form.dataset.id;
+    if(fd.get('code').trim()!==resetCodes[id])return err(t('badCode'));
+    if(!PW.test(fd.get('p')))return err(t('pwRule'));
+    U(id).pw=hash(fd.get('p'));save();delete resetCodes[id];openAuth('login');toast(t('resetDone'));
+  },
+  order:(fd,form)=>{
+    const u=me(),p=D.products.find(x=>x.id===form.dataset.id);
+    if(!u){pendingProd=p.id;return openAuth('login',t('loginToOrder'))}
+    const qty=Math.max(1,parseInt(fd.get('qty'))||1);
+    D.orders.push({id:uid(),pid:p.id,pname:p.name,seller:p.uid,buyer:u.id,qty,size:fd.get('size')||'',total:qty*p.price,status:'new',at:Date.now()});
+    save();closeModal();toast(t('orderOk'));render();
+  },
+  profile:fd=>{
+    const u=me(),g=k=>(fd.get(k)||'').trim();
+    Object.assign(u,{first:g('first'),middle:g('middle'),last:g('last'),phone:g('phone'),email:g('email'),bio:g('bio'),
+      social:{facebook:g('facebook'),instagram:g('instagram'),whatsapp:g('whatsapp'),x:g('x')}});
+    if(fd.get('seller'))u.seller=true;
+    save();render();toast(t('saved'));
+  },
+  product:fd=>{
+    const u=me();
+    D.products.push({id:uid(),uid:u.id,name:fd.get('name').trim(),cat:fd.get('cat'),price:Number(fd.get('price')),sizes:fd.get('sizes').trim(),desc:fd.get('desc').trim(),
+      img:pendingImg||ph('🛍️','#e6ece4'),at:Date.now()});
+    pendingImg=null;save();render();toast(t('posted'));
+  },
+  msg:(fd)=>{
+    const x=fd.get('x').trim();if(!x)return;
+    D.msgs.push({id:uid(),f:me().id,t:V.chat,x,at:Date.now()});save();render();
+    const m=$('#msgs');m.scrollTop=m.scrollHeight;$('.chat input').focus();
+  },
+  contact:(fd,form)=>{
+    const n=String(fd.get('n')||'').trim(),e=String(fd.get('e')||'').trim(),m=String(fd.get('m')||'').trim();
+    const subject=encodeURIComponent('Impamo website enquiry');
+    const body=encodeURIComponent(`Name: ${n}\nEmail: ${e}\n\nMessage:\n${m}`);
+    window.location.href=`mailto:availablem373@gmail.com?subject=${subject}&body=${body}`;
+    toast('Your email app will open so you can send this message.');
+  }
+};
+document.addEventListener('submit',e=>{
+  const form=e.target.closest('[data-form]');if(!form)return;e.preventDefault();
+  const f=FORMS[form.dataset.form];if(f){f(new FormData(form),form);touch()}
+});
+
+render();
+
+// Install prompt for supported mobile and desktop browsers.
+let deferredInstallPrompt=null;
+const installButton=document.getElementById('installApp');
+window.addEventListener('beforeinstallprompt',event=>{
+  event.preventDefault();deferredInstallPrompt=event;
+  if(installButton)installButton.hidden=false;
+});
+if(installButton)installButton.addEventListener('click',async()=>{
+  if(!deferredInstallPrompt)return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt=null;installButton.hidden=true;
+});
+window.addEventListener('appinstalled',()=>{
+  if(installButton)installButton.hidden=true;
+  toast('Impamo has been installed on this device.');
+});
+if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('PWA service worker:',err)));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "Impamo Platform",
+  "short_name": "Impamo",
+  "description": "A digital marketplace connecting buyers and sellers.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f9f6",
+  "theme_color": "#0e5a3f",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
